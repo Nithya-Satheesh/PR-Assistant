@@ -1,0 +1,22 @@
+{
+  "issues": [
+    {
+      "severity": "critical",
+      "file": "app.py",
+      "line": 6,
+      "title": "SQL Injection",
+      "problem": "Direct string concatenation is used to insert `user_id` into the SQL query.",
+      "why": "An attacker can supply malicious input for `user_id` to manipulate the query structure and access or destroy unauthorized data.",
+      "fix": "Use parameterized queries, e.g., `connection.execute('SELECT * FROM users WHERE id = ?', (user_id,))`."
+    },
+    {
+      "severity": "warning",
+      "file": "app.py",
+      "line": 4,
+      "title": "Unclosed Database Connection",
+      "problem": "The SQLite connection is opened using `sqlite3.connect` but is never closed.",
+      "why": "Leaving database connections open can lead to resource leaks and locked database files.",
+      "fix": "Use a context manager (`with sqlite3.connect('users.db') as connection:`) to ensure the connection is properly closed."
+    }
+  ]
+}
