@@ -1,3 +1,3 @@
-## AI PR Reviewer
+## AI PR Assistant
 
-This project automatically reviews pull requests for bugs and security issues.
+PR Assistant automatically reviews pull requests for bugs and security issues.
