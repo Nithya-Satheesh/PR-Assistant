@@ -1,17 +1,15 @@
 import json
+import os
 from pathlib import Path
 
 from github_client import get_pr_diff, get_pull_request, post_line_comment
 from llm_client import review_code
 
-
-REPO = "Nithya-Satheesh/financehub"
-PR_NUMBER = 1
-
+REPO = os.getenv("REPO_NAME", "Nithya-Satheesh/financehub")
+PR_NUMBER = int(os.getenv("PR_NUMBER", "1"))
 
 # 1. Get PR diff
 files = get_pr_diff(REPO, PR_NUMBER)
-
 diff = ""
 
 for file in files:
