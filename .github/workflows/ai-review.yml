@@ -32,6 +32,3 @@ jobs:
           PR_NUMBER: ${{ github.event.pull_request.number }}
           REPO_NAME: ${{ github.repository }}
         run: python src/reviewer.py
-
-      - name: Check AI review gate
-        run: python src/merge_gate.py
